@@ -1,24 +1,42 @@
-//
-//  ContentView.swift
-//  CamTime
-//
-//  Created by user286406 on 12/19/25.
-//
-
 import SwiftUI
+import WidgetKit
+
 
 struct ContentView: View {
+
+    
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        VStack(spacing: 20) {
+            Text("Widget Settings")
+                .font(.title)
+
+            Button("Apply Widget Style") {
+                saveWidgetAppearance()
+            }
         }
         .padding()
     }
-}
 
-#Preview {
-    ContentView()
+    
+    private func saveWidgetAppearance() {
+        let defaults = UserDefaults(suiteName: "group.com.CamTime.CamWidget")
+
+
+        let appearance = CamWidgetAppearance(
+            backgroundStyle: .system,
+            accentColor: "pink",
+            fontStyle: .rounded
+        )
+
+        do {
+            let data = try JSONEncoder().encode(appearance)
+            defaults?.set(data, forKey: "CamWidgetAppearance")
+
+            WidgetCenter.shared.reloadTimelines(ofKind: "CamWidget")
+        } catch {
+            print("Failed to save widget appearance:", error)
+        }
+    }
+    
+    
 }
